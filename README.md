@@ -96,3 +96,9 @@ to GitHub.
 Shanaz Karim
 
 GitHub: https://github.com/shanaz197
+
+## Future Improvements
+
+- Complete the remaining statistics functions.
+- Improve user input validation.
+- Add automated tests for the data analysis functions.
