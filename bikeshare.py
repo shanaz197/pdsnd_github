@@ -1,3 +1,10 @@
+"""US Bikeshare Data Analysis.
+
+Udacity starter project for exploring bikeshare trip data.
+Unimplemented analysis steps are identified by TODO comments.
+CSV datasets are stored locally and excluded from Git tracking.
+"""
+
 import time
 import pandas as pd
 import numpy as np
@@ -16,13 +23,13 @@ def get_filters():
         (str) day - name of the day of week to filter by, or "all" to apply no day filter
     """
     print('Hello! Let\'s explore some US bikeshare data!')
-    # get user input for city (chicago, new york city, washington). HINT: Use a while loop to handle invalid inputs
+    # TODO: Prompt for a supported city and validate the user's input.
 
 
-    # get user input for month (all, january, february, ... , june)
+    # TODO: Request a month from January to June or 'all' to skip filtering.
 
 
-    # get user input for day of week (all, monday, tuesday, ... sunday)
+    # TODO: Request a weekday or 'all' to include every day.
 
 
     print('-'*40)
@@ -51,13 +58,13 @@ def time_stats(df):
     print('\nCalculating The Most Frequent Times of Travel...\n')
     start_time = time.time()
 
-    # display the most common month
+    # TODO: Identify the month with the highest number of trips.
 
 
-    # display the most common day of week
+    # TODO: Identify the weekday with the highest number of trips.
 
 
-    # display the most common start hour
+    # TODO: Determine the most frequent trip start hour.
 
 
     print("\nThis took %s seconds." % (time.time() - start_time))
@@ -70,13 +77,13 @@ def station_stats(df):
     print('\nCalculating The Most Popular Stations and Trip...\n')
     start_time = time.time()
 
-    # display most commonly used start station
+    # TODO: Identify the most frequently used departure station.
 
 
-    # display most commonly used end station
+    # TODO: Identify the most frequently used arrival station.
 
 
-    # display most frequent combination of start station and end station trip
+    # TODO: Identify the most popular start and end station combination.
 
 
     print("\nThis took %s seconds." % (time.time() - start_time))
@@ -89,10 +96,10 @@ def trip_duration_stats(df):
     print('\nCalculating Trip Duration...\n')
     start_time = time.time()
 
-    # display total travel time
+    # TODO: Calculate the total trip duration in seconds.
 
 
-    # display mean travel time
+    # TODO: Calculate the average trip duration in seconds.
 
 
     print("\nThis took %s seconds." % (time.time() - start_time))
@@ -105,13 +112,13 @@ def user_stats(df):
     print('\nCalculating User Stats...\n')
     start_time = time.time()
 
-    # Display counts of user types
+    # TODO: Count the number of trips for each user type.
 
 
-    # Display counts of gender
+    # TODO: Count gender values when the dataset contains this column.
 
 
-    # Display earliest, most recent, and most common year of birth
+    # TODO: Summarize birth years when demographic data is available.
 
 
     print("\nThis took %s seconds." % (time.time() - start_time))
