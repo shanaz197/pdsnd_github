@@ -8,6 +8,13 @@ CITY_DATA = { 'chicago': 'chicago.csv',
               'new york city': 'new_york_city.csv',
               'washington': 'washington.csv' }
 
+
+def print_execution_time(start_time):
+    """Display elapsed execution time and a separator."""
+    print("\nThis took %s seconds." % (time.time() - start_time))
+    print(SEPARATOR)
+
+
 def get_filters():
     """
     Asks user to specify a city, month, and day to analyze.
@@ -62,8 +69,7 @@ def time_stats(df):
     # display the most common start hour
 
 
-    print("\nThis took %s seconds." % (time.time() - start_time))
-    print(SEPARATOR)
+    print_execution_time(start_time)
 
 
 def station_stats(df):
@@ -81,8 +87,7 @@ def station_stats(df):
     # display most frequent combination of start station and end station trip
 
 
-    print("\nThis took %s seconds." % (time.time() - start_time))
-    print(SEPARATOR)
+    print_execution_time(start_time)
 
 
 def trip_duration_stats(df):
@@ -97,8 +102,7 @@ def trip_duration_stats(df):
     # display mean travel time
 
 
-    print("\nThis took %s seconds." % (time.time() - start_time))
-    print(SEPARATOR)
+    print_execution_time(start_time)
 
 
 def user_stats(df):
@@ -116,8 +120,7 @@ def user_stats(df):
     # Display earliest, most recent, and most common year of birth
 
 
-    print("\nThis took %s seconds." % (time.time() - start_time))
-    print(SEPARATOR)
+    print_execution_time(start_time)
 
 
 def main():
