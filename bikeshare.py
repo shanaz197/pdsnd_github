@@ -9,9 +9,18 @@ import time
 import pandas as pd
 import numpy as np
 
+SEPARATOR = "-" * 40
+
 CITY_DATA = { 'chicago': 'chicago.csv',
               'new york city': 'new_york_city.csv',
               'washington': 'washington.csv' }
+
+
+def print_execution_time(start_time):
+    """Display elapsed execution time and a separator."""
+    print("\nThis took %s seconds." % (time.time() - start_time))
+    print(SEPARATOR)
+
 
 def get_filters():
     """
@@ -32,7 +41,7 @@ def get_filters():
     # TODO: Request a weekday or 'all' to include every day.
 
 
-    print('-'*40)
+    print(SEPARATOR)
     return city, month, day
 
 
@@ -67,8 +76,7 @@ def time_stats(df):
     # TODO: Determine the most frequent trip start hour.
 
 
-    print("\nThis took %s seconds." % (time.time() - start_time))
-    print('-'*40)
+    print_execution_time(start_time)
 
 
 def station_stats(df):
@@ -86,8 +94,7 @@ def station_stats(df):
     # TODO: Identify the most popular start and end station combination.
 
 
-    print("\nThis took %s seconds." % (time.time() - start_time))
-    print('-'*40)
+    print_execution_time(start_time)
 
 
 def trip_duration_stats(df):
@@ -102,8 +109,7 @@ def trip_duration_stats(df):
     # TODO: Calculate the average trip duration in seconds.
 
 
-    print("\nThis took %s seconds." % (time.time() - start_time))
-    print('-'*40)
+    print_execution_time(start_time)
 
 
 def user_stats(df):
@@ -121,8 +127,16 @@ def user_stats(df):
     # TODO: Summarize birth years when demographic data is available.
 
 
-    print("\nThis took %s seconds." % (time.time() - start_time))
-    print('-'*40)
+    print_execution_time(start_time)
+
+
+
+def display_statistics(df):
+    """Run all bikeshare statistics in their original order."""
+    time_stats(df)
+    station_stats(df)
+    trip_duration_stats(df)
+    user_stats(df)
 
 
 def main():
@@ -130,10 +144,7 @@ def main():
         city, month, day = get_filters()
         df = load_data(city, month, day)
 
-        time_stats(df)
-        station_stats(df)
-        trip_duration_stats(df)
-        user_stats(df)
+        display_statistics(df)
 
         restart = input('\nWould you like to restart? Enter yes or no.\n')
         if restart.lower() != 'yes':
